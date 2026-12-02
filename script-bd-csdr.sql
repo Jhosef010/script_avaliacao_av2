@@ -324,7 +324,7 @@ SELECT * FROM diagnostico_compatibilidade;
 SELECT * FROM sessao_usuario;
 
 
-
+--QUESTÃO 01
 select
   u.nome AS nome_usuario,
   u.email AS email_usuario,
@@ -333,7 +333,7 @@ From usuario u
 where u.perfil = 'DESENVOLVEDOR'
 order by u.nome ASC;
 
-
+--QUESTÃO 09
 select 
   u.nome,
   d.modelo,
@@ -346,8 +346,7 @@ inner join dispositivo d on dc.fk_dispositivo = d.id_dispositivo
 where dc.status = 'COMPATIVEL'
 ORDER BY a.nome ASC;
 
-
-
+--QUESTÃO 010
 select
   u.nome AS nome_usuario,
   s.ip_origem AS ip_origem,
@@ -359,8 +358,36 @@ where u.perfil = 'COMUM'
 order by s.ip_origem DESC
 limit 5;
 
+--QUESTÃO 04
+SELECT 
+  d.modelo, 
+  d.versao_so, 
+  u.nome AS nome_usuario
+FROM  dispositivo d
+INNER JOIN  usuario u ON d.fk_usuario = u.id_usuario
+WHERE  d.sistema_operacional = 'iOS'
+ORDER BY d.versao_so DESC;
 
+--QUESTÃO 05
+SELECT 
+  a.nome AS nome_aplicativo, 
+  r.so_minimo, 
+  r.ram_minima_mb
+FROM requisito_aplicativo r
+INNER JOIN  aplicativo a ON r.fk_aplicativo = a.id_aplicativo
+WHERE r.tipo = 'RECOMENDADO'
+ORDER BY r.ram_minima_mb DESC;
 
+--QUESTÃO 06
+SELECT 
+  u.nome AS nome_usuario, 
+  n.titulo, 
+  n.mensagem
+FROM notificacao n
+INNER JOIN usuario u ON n.fk_usuario = u.id_usuario
+WHERE n.lida = FALSE
+ORDER BY n.titulo ASC
+LIMIT 3;
 
 
 
