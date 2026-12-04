@@ -325,37 +325,37 @@ SELECT * FROM sessao_usuario;
 
 
 --QUESTÃO 01
-select
+SELECT
   u.nome AS nome_usuario,
   u.email AS email_usuario,
   u.perfil AS perfil_usuario
-From usuario u
-where u.perfil = 'DESENVOLVEDOR'
-order by u.nome ASC;
+FROM usuario u
+WHERE u.perfil = 'DESENVOLVEDOR'
+ORDER BY u.nome ASC;
 
 --QUESTÃO 09
-select 
+SELECT
   u.nome,
   d.modelo,
   a.nome,
   dc.status
-From diagnostico_compatibilidade dc
+FROM diagnostico_compatibilidade dc
 INNER JOIN usuario u on dc.fk_usuario = u.id_usuario
 INNER JOIN aplicativo a ON dc.fk_aplicativo = a.id_aplicativo
-inner join dispositivo d on dc.fk_dispositivo = d.id_dispositivo
-where dc.status = 'COMPATIVEL'
+INNER JOIN dispositivo d on dc.fk_dispositivo = d.id_dispositivo
+WHERE dc.status = 'COMPATIVEL'
 ORDER BY a.nome ASC;
 
 --QUESTÃO 010
-select
+SELECT
   u.nome AS nome_usuario,
   s.ip_origem AS ip_origem,
   s.user_agent AS navegador_dispositivo,
   u.perfil
-From sessao_usuario s
-inner join usuario u on s.fk_usuario = u.id_usuario
-where u.perfil = 'COMUM'
-order by s.ip_origem DESC
+FROM sessao_usuario s
+INNER JOIN usuario u on s.fk_usuario = u.id_usuario
+WHERE u.perfil = 'COMUM'
+ORDER BY s.ip_origem DESC
 limit 5;
 
 --QUESTÃO 04
@@ -388,12 +388,3 @@ INNER JOIN usuario u ON n.fk_usuario = u.id_usuario
 WHERE n.lida = FALSE
 ORDER BY n.titulo ASC
 LIMIT 3;
-
-
-
-
-
-
-
-
-
